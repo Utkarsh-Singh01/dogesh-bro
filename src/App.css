@@ -1,0 +1,247 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body,html,
+#root{
+  width: 100%;
+  background-color: black;
+}
+main{
+  position: relative;
+}
+
+section{
+  min-height: 100vh;
+  position: relative;
+  z-index: 2;
+}
+/* this is called sude selector  */
+#canvas-elem::after{
+  content: "";
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  background-image: url(/background-l.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+#section1{
+  
+   --gap: 3rem;
+
+
+  .nav1{
+  margin: 1rem;
+  padding: 1rem;
+  color: white;
+  font: 25px;
+  font-weight: 800;
+  position: fixed;
+}
+   .nav2{
+  display: flex;
+  justify-content: center;
+  color: white ;
+  font-size: 16px;
+  margin-top: 1rem;
+
+}
+.nav3{
+  display: flex;
+  justify-content: end;
+  color: white;
+}
+.nav2{
+  i{
+    color: red;
+  }
+}
+.nav3{
+  margin: 1rem;
+}
+
+.middle{
+  gap: var(--gap);
+  display: flex;
+
+  .left,
+  .right{
+    width: 50%;
+  }
+  .left{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-block: 5rem;
+  }
+  h1{
+    font-size: 6rem;
+    color: white;
+    line-height: 0.8;
+    text-align: right;
+  }
+}
+
+.bottom{
+
+  gap: var(--gap);
+  display: flex;
+
+  .left,
+  .right{
+    width: 50%;
+  }
+  .right{
+   display: flex;
+   color: white;
+  }
+  p{
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+}
+
+
+.firstline{
+  width: 35rem;
+  height: 1px;
+  background-color: rgba(255, 0, 0, 0.632);
+  position: absolute;
+  transform: rotate(45deg) translate(0,-17rem);
+}
+.secondline{
+  width: 15rem;
+  height: 1px;
+  background-color: rgba(255, 0, 0, 0.632);
+  position: absolute;
+  transform: rotate(135deg);
+  top: 23%;
+  right: 5%;
+}
+}
+#section2{
+  .titles{
+    display: flex;
+    flex-direction: column;
+    padding-left: 17em;
+    margin-block: 10rem;
+  }
+  .title{
+    display: flex;
+    opacity: 0.3;
+    gap: 4rem;
+    padding-block: 2rem;
+    color: white;
+    transition: all 0.3s linear;
+    cursor: pointer;
+  }
+  h1{
+    font-size: 4.5rem;
+    font-weight: 10;
+    line-height: 1;
+  }
+  small{
+    margin-top: 0.6rem;
+    font-size: 0.5rem;
+  }
+
+  .title:hover{
+    opacity: 1;
+  }
+}
+
+#section3{
+  padding-block: 10rem;
+  padding-inline: 10rem;
+  color: white;
+  position: relative;
+  z-index: 0;
+
+  .top, .bottom{
+    display: flex;
+    width: 100%;
+    gap: 10rem;
+    
+  }
+
+  .left,
+  .right{
+    width: 50%;
+  }
+  .top, .left{
+    padding-left: 6rem;
+    h2{
+      font-size: 3rem;
+      font-weight: 300;
+      opacity: 0.6;
+    }
+  }
+  .bottom 
+  .right{
+    display: flex;
+    p{
+      opacity: 0.5;
+      font-weight: 200;
+      font-size: 0.6rem;
+    }
+  }
+}
+
+main:has(#section2 .title:hover) #canvas-elem::after{
+  opacity: 0;
+}
+
+.images{
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+
+  img{
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: all 0.3s all;
+}
+}
+
+main:has(#section2 .title[image-title="Tomorrowland"]:hover) .images #Tomorrowland{
+  opacity: 1;
+  background-color: rgb(28, 27, 33);
+}
+main:has(#section2 .title[image-title="Navy"]:hover) .images #Navy{
+  opacity: 1;
+  background-color: rgb(28, 27, 33);
+}
+main:has(#section2 .title[image-title="MSI"]:hover) .images #MSI{
+  opacity: 1;
+  background-color: rgb(28, 27, 33);
+}
+main:has(#section2 .title[image-title="Phone"]:hover) .images #Phone{
+  opacity: 1;
+  background-color: rgb(28, 27, 33);
+}
+main:has(#section2 .title[image-title="Center"]:hover) .images #Center{
+  opacity: 1;
+  background-color: rgba(41, 14, 176, 0.381);
+}
+main:has(#section2 .title[image-title="Happy"]:hover) .images #Happy{
+  opacity: 1;
+  background-color: rgba(40, 71, 45, 0.578);
+}
+main:has(#section2 .title[image-title="Deepavali"]:hover) .images #Deepavali{
+  opacity: 1;
+  background-color: rgba(111, 35, 34, 0.726);
+}
